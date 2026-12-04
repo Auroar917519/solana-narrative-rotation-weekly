@@ -1,0 +1,1 @@
+{"description":"Weekly narrative-rotation tracker for the Solana ecosystem, powered by the CoinGecko API.","engines":{"node":">=18"},"license":"MIT","name":"solana-narrative-rotation-weekly","private":true,"scripts":{"snapshot":"node scripts/fetch-snapshot.mjs","start":"node server.mjs"},"type":"module","version":"1.0.0","devDependencies":{"playwright-core":"^1.65.2"}}

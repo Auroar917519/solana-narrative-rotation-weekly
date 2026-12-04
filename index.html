@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Narrative Rotation — Weekly</title>
+<meta name="description" content="Weekly narrative-rotation tracker for the Solana ecosystem: basket share shifts, relative strength vs SOL, breadth, and an auto-generated research brief. Data powered by CoinGecko.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>Solana Narrative Rotation</h1>
+      <p class="tagline">Where capital is rotating inside the Solana ecosystem — measured weekly, every figure sourced.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="snapshot-badge" class="badge">loading snapshot…</span>
+    <button id="live-refresh" class="btn primary">↻ Refresh live</button>
+    <span id="live-status" class="live-status" role="status"></span>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Narrative share of the ex-SOL, ex-stablecoin ecosystem index</h2>
+      <div class="legend-controls" id="chart-toggles"></div>
+    </div>
+    <div id="share-chart" class="chart"></div>
+    <p class="note">Share = basket index market cap ÷ ex-SOL, ex-stablecoin ecosystem index (top-40 tracked coins). SOL is the benchmark, not part of the denominator — see Methodology. Hover a line for values.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Rotation table</h2>
+      <span class="note" id="table-note">Click a row for basket detail. Click a column header to sort.</span>
+    </div>
+    <div class="table-wrap">
+      <table id="rotation-table">
+        <thead>
+          <tr>
+            <th data-sort="name">Narrative</th>
+            <th data-sort="share_now_pct" class="num">Share now</th>
+            <th data-sort="share_change_7d_pp" class="num">Δ share 7d</th>
+            <th data-sort="share_change_30d_pp" class="num">Δ share 30d</th>
+            <th data-sort="index_change_7d_pct" class="num">Index 7d</th>
+            <th data-sort="rs_vs_sol_7d_pct" class="num">RS vs SOL 7d</th>
+            <th data-sort="breadth_7d_pct" class="num">Breadth 7d</th>
+            <th data-sort="market_cap_tracked" class="num">Tracked mcap</th>
+            <th data-sort="tracked_coverage_pct" class="num">Coverage</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="basket-detail" class="detail hidden"></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head"><h2>Weekly brief</h2>
+        <select id="report-select" aria-label="Report archive"></select>
+      </div>
+      <article id="report-body" class="report">Loading report…</article>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Wallet lens</h2></div>
+      <p class="note">Paste any Solana wallet address to see its narrative exposure. Holdings are read on-chain via Solana JSON-RPC (<code>getTokenAccountsByOwner</code>) and priced with CoinGecko data. Read-only — no wallet connection, no signatures.</p>
+      <form id="wallet-form" class="wallet-form">
+        <input id="wallet-input" type="text" placeholder="Solana wallet address (base58)" autocomplete="off" spellcheck="false">
+        <button class="btn primary" type="submit">Analyze</button>
+        <button class="btn ghost" type="button" id="wallet-example">Try an example</button>
+      </form>
+      <div id="wallet-result" class="wallet-result"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Methodology &amp; sources</h2></div>
+    <div id="methodology" class="methodology"></div>
+    <h3>Endpoints used for this snapshot</h3>
+    <ul id="sources" class="sources"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Data powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> · Solana on-chain reads via public JSON-RPC · Built for the CoinGecko Long Tail hackathon (Analytics, Data &amp; Media track).</p>
+  <p class="note">Research tooling, not financial advice. Basket shares are index shares over tracked constituents; coverage is shown per basket.</p>
+</footer>
+
+<div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+<script src="app.js"></script>
+</body>
+</html>
